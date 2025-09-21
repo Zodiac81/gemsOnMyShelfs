@@ -15,14 +15,10 @@ class GamesTable
         return $table
             ->columns([
                 TextColumn::make('title')
-                    ->searchable(),
-                TextColumn::make('release_year')
-                    ->searchable(),
-                TextColumn::make('age_rating')
-                    ->searchable(),
-                TextColumn::make('number_of_players')
-                    ->searchable(),
+                    ->label('Title')
+                    ->searchable()
             ])
+            ->defaultSort('title')
             ->filters([
                 //
             ])

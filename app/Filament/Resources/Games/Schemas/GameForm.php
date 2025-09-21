@@ -28,7 +28,19 @@ class GameForm
                         ->mapWithKeys(fn($case) => [$case->value => $case->label()])
                         ->toArray()
                     ),
-                Textarea::make('description')
+                Textarea::make('description'),
+                Select::make('genres')
+                    ->label('Genres')
+                    ->multiple()
+                    ->relationship('genres', 'name')
+                    ->searchable()
+                    ->preload(),
+                Select::make('developers')
+                    ->label('Developers')
+                    ->multiple()
+                    ->relationship('developers', 'name')
+                    ->searchable()
+                    ->preload(),
             ]);
     }
 }

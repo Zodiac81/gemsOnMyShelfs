@@ -10,8 +10,19 @@ class GameRelease extends Model
     public $fillable = [
         'alt_title',
         'release_year',
-        'game_code'
+        'game_code',
+        'game_id',
+        'platform_id',
+        'region_id',
+        'is_exclusive'
     ];
+
+    protected function casts(): array
+    {
+        return [
+            'is_exclusive' => 'boolean',
+        ];
+    }
 
     public function game(): BelongsTo
     {
@@ -21,5 +32,10 @@ class GameRelease extends Model
     public function platform(): BelongsTo
     {
         return $this->belongsTo(Platform::class);
+    }
+
+    public function region(): BelongsTo
+    {
+        return $this->belongsTo(Region::class);
     }
 }

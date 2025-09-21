@@ -35,7 +35,7 @@ class GameResource extends Resource
     public static function getRelations(): array
     {
         return [
-            //
+            RelationManagers\ReleasesRelationManager::class
         ];
     }
 

@@ -19,6 +19,7 @@ return new class extends Migration
             $table->string('release_year')->nullable();
             $table->string('alt_title', 255);
             $table->string('game_code', 25)->nullable();
+            $table->boolean('is_exclusive')->default(false);
             $table->timestamps();
         });
     }

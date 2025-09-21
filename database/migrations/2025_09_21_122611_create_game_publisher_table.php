@@ -11,8 +11,8 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('game_release_publisher', function (Blueprint $table) {
-            $table->foreignId('game_release_id')->constrained()->cascadeOnDelete();
+        Schema::create('game_publisher', function (Blueprint $table) {
+            $table->foreignId('game_id')->constrained()->cascadeOnDelete();
             $table->foreignId('publisher_id')->constrained()->cascadeOnDelete();
         });
     }
@@ -22,6 +22,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('game_release_publisher');
+        Schema::dropIfExists('game_publisher');
     }
 };
