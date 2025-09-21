@@ -16,7 +16,7 @@ return new class extends Migration
             $table->foreignId('game_id')->constrained()->cascadeOnDelete();
             $table->foreignId('platform_id')->constrained()->cascadeOnDelete();
             $table->foreignId('region_id')->constrained()->cascadeOnDelete();
-            $table->string('release_date')->nullable();
+            $table->string('release_year')->nullable();
             $table->string('alt_title', 255);
             $table->string('game_code', 25)->nullable();
             $table->timestamps();

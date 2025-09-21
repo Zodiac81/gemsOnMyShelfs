@@ -15,9 +15,9 @@ return new class extends Migration
             $table->id();
             $table->string('title', 255);
             $table->string('slug', 255);
-            $table->string('players')->nullable();
+            $table->string('number_of_players')->nullable();
             $table->text('description')->nullable();
-            $table->year('release_year')->nullable();
+            $table->string('release_year')->nullable();
             $table->string('age_rating')->nullable();
             $table->timestamps();
         });

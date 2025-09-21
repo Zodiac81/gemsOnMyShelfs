@@ -18,9 +18,7 @@ class PlatformsTable
                     ->searchable(),
                 TextColumn::make('slug')
                     ->searchable(),
-                TextColumn::make('release_year')
-                    ->searchable(),
-                TextColumn::make('company_id')
+                TextColumn::make('company.name')
                     ->label('Company')
                     ->searchable(),
             ])
