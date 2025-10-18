@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('game_releases', function (Blueprint $table) {
             $table->id();
-            $table->string('alt_title', 55);
+            $table->string('alt_title', 255);
             $table->foreignId('game_id')->constrained()->cascadeOnDelete();
             $table->foreignId('platform_id')->constrained()->cascadeOnDelete();
             $table->foreignId('region_id')->constrained()->cascadeOnDelete();
