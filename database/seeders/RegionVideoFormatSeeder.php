@@ -15,36 +15,16 @@ class RegionVideoFormatSeeder extends Seeder
     {
         DB::table('regions')->insert([
             [
-                'name' => 'Europe',
+                'name' => 'Europe/Australia/South America',
                 'code' => 'PAL'
             ],
             [
-                'name' => 'North America',
+                'name' => 'North America/Canada',
                 'code' => 'NTSC-U/C'
             ],
             [
-                'name' => 'Japan',
-                'code' => 'NTSC-U/C'
-            ],
-            [
-                'name' => 'South Korea',
-                'code' => 'NTSC-J (KR)'
-            ],
-            [
-                'name' => 'South America',
-                'code' => 'PAL-N'
-            ],
-            [
-                'name' => 'China',
-                'code' => 'NTSC-C'
-            ],
-            [
-                'name' => 'Brazil',
-                'code' => 'PAL-M'
-            ],
-            [
-                'name' => 'Taiwan',
-                'code' => 'NTSC-J (TW)'
+                'name' => 'Japan/Asia',
+                'code' => 'NTSC-J'
             ]
         ]);
     }

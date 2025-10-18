@@ -6,11 +6,10 @@ use App\Models\Developer;
 use App\Models\Game;
 use App\Models\Genre;
 use App\Models\Manufacturer;
-use App\Models\Platform;
+use App\Models\Partner;
 use App\Models\Publisher;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\File;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Symfony\Component\Console\Command\Command as CommandAlias;
 
@@ -35,7 +34,7 @@ class ImportInitData extends Command
      */
     public function handle()
     {
-        $path = storage_path('app/public/games_data/' . $this->argument('path'));
+        $path = storage_path('app/private/scraped/' . $this->argument('path'));
         $entity = $this->argument('entity');
 
         if (!File::exists($path)) {
@@ -61,6 +60,8 @@ class ImportInitData extends Command
                     break;
                 case('genre'): $this->seedGenres($item);
                     break;
+                case('partner'): $this->seedPartners($item);
+                    break;
             }
         }
 
@@ -76,7 +77,7 @@ class ImportInitData extends Command
             [
                 'title' => $item['title'],
                 'slug' => Str::slug($item['title']),
-                'release_year' => $item['release_year'],
+//                'released_at' => $item['released_at'],
             ]
         );
     }
@@ -104,6 +105,16 @@ class ImportInitData extends Command
     protected function seedGenres($item): void
     {
         Genre::updateOrCreate(
+            ['name' => $item['name']],
+            [
+                'name' => $item['name']
+            ]
+        );
+    }
+
+    protected function seedPartners($item): void
+    {
+        Partner::updateOrCreate(
             ['name' => $item['name']],
             [
                 'name' => $item['name']

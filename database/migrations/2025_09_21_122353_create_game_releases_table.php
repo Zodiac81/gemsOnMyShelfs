@@ -13,12 +13,12 @@ return new class extends Migration
     {
         Schema::create('game_releases', function (Blueprint $table) {
             $table->id();
+            $table->string('alt_title', 55);
             $table->foreignId('game_id')->constrained()->cascadeOnDelete();
             $table->foreignId('platform_id')->constrained()->cascadeOnDelete();
             $table->foreignId('region_id')->constrained()->cascadeOnDelete();
-            $table->string('release_year')->nullable();
-            $table->string('alt_title', 255);
-            $table->string('game_code', 25)->nullable();
+            $table->string('released_at')->nullable();
+            $table->string('catalog_number', 25)->nullable();
             $table->boolean('is_exclusive')->default(false);
             $table->timestamps();
         });
@@ -29,7 +29,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-
         Schema::dropIfExists('game_releases');
     }
 };

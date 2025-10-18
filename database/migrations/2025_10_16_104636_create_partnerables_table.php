@@ -11,9 +11,11 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('licensors', function (Blueprint $table) {
+        Schema::create('partnerables', function (Blueprint $table) {
             $table->id();
-            $table->string('name', 55);
+            $table->foreignId('partner_id')->constrained()->cascadeOnDelete();
+            $table->morphs('partnerable');
+            $table->string('role');
             $table->timestamps();
         });
     }
@@ -23,6 +25,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('licensors');
+        Schema::dropIfExists('partnerables');
     }
 };

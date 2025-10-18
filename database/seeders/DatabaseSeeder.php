@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\Company;
+use App\Models\Genre;
 use App\Models\Platform;
 use App\Models\Region;
 use App\Models\User;
@@ -28,6 +29,10 @@ class DatabaseSeeder extends Seeder
         Company::factory()->create();
 
         Platform::factory()->createMany([
+            [
+                'name' => 'SG-1000',
+                'slug' => 'sg-1000',
+            ],
             [
                 'name' => 'Master System',
                 'slug' => 'master-system',

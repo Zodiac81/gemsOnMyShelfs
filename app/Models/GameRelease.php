@@ -9,8 +9,8 @@ class GameRelease extends Model
 {
     public $fillable = [
         'alt_title',
-        'release_year',
-        'game_code',
+        'released_at',
+        'catalog_number',
         'game_id',
         'platform_id',
         'region_id',

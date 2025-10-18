@@ -11,6 +11,8 @@ class Platform extends Model
 {
     use HasFactory;
 
+    protected $fillable = ['name', 'slug', 'company_id'];
+
     public function company(): BelongsTo
     {
         return $this->belongsTo(Company::class);

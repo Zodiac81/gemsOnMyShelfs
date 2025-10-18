@@ -11,9 +11,13 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('distributors', function (Blueprint $table) {
+        Schema::create('games', function (Blueprint $table) {
             $table->id();
-            $table->string('name', 55);
+            $table->string('title', 255);
+            $table->string('slug', 255);
+            $table->string('number_of_players')->nullable();
+            $table->text('description')->nullable();
+            $table->string('age_rating')->nullable();
             $table->timestamps();
         });
     }
@@ -23,6 +27,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('distributors');
+        Schema::dropIfExists('games');
     }
 };

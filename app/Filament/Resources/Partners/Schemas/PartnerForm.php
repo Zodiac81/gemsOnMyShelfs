@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Filament\Resources\Developers\Schemas;
+namespace App\Filament\Resources\Partners\Schemas;
 
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
 
-class DeveloperForm
+class PartnerForm
 {
     public static function configure(Schema $schema): Schema
     {
@@ -13,6 +13,8 @@ class DeveloperForm
             ->components([
                 TextInput::make('name')
                     ->required(),
+                TextInput::make('website')
+                    ->url(),
             ]);
     }
 }

@@ -11,9 +11,11 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('game_publisher', function (Blueprint $table) {
-            $table->foreignId('game_id')->constrained()->cascadeOnDelete();
-            $table->foreignId('publisher_id')->constrained()->cascadeOnDelete();
+        Schema::create('partners', function (Blueprint $table) {
+            $table->id();
+            $table->string('name', 55)->unique();
+            $table->string('website')->nullable();
+            $table->timestamps();
         });
     }
 
@@ -22,6 +24,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('game_publisher');
+        Schema::dropIfExists('partners');
     }
 };
