@@ -20,6 +20,7 @@ class PlatformsTable
                     ->label('Company')
                     ->searchable(),
             ])
+            ->defaultSort('name')
             ->filters([
                 //
             ])

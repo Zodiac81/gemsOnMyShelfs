@@ -12,7 +12,9 @@ class PartnerForm
         return $schema
             ->components([
                 TextInput::make('name')
-                    ->required(),
+                    ->required()
+                    ->unique(table: 'partners', column: 'name', ignoreRecord: true)
+                    ->dehydrateStateUsing(fn ($state) => trim($state)),
                 TextInput::make('website')
                     ->url(),
             ]);

@@ -12,6 +12,8 @@ class GenreForm
         return $schema
             ->components([
                 TextInput::make('name')
+                    ->unique(table: 'genres', column: 'name', ignoreRecord: true)
+                    ->dehydrateStateUsing(fn ($state) => trim($state))
                     ->required(),
             ]);
     }

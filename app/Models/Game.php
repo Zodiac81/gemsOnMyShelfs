@@ -12,9 +12,7 @@ class Game extends Model
     public $fillable = [
         'title',
         'description',
-        'slug',
-        'number_of_players',
-        'age_rating'
+        'slug'
     ];
 
     public function releases(): HasMany

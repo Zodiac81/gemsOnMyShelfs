@@ -41,10 +41,11 @@ class ReleasesRelationManager extends RelationManager
                 DatePicker::make('released_at')
                     ->label('Release')
                     ->closeOnDateSelection()
-                    ->minDate('1984-01-01')
-                    ->maxDate('2003-01-01')
+                    ->minDate('1983-01-01')
+                    ->maxDate('2007-12-31')
                     ->format('Y-m-d'),
-                TextInput::make('catalog_number'),
+                TextInput::make('catalog_number')
+                    ->dehydrateStateUsing(fn ($state) => trim($state)),
                 Checkbox::make('is_exclusive')
                     ->label('Exclusive')
                     ->inline(false),
