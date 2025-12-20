@@ -65,10 +65,6 @@ class ReleasesRelationManager extends RelationManager
                     ->label('Platform')
                     ->sortable()
                     ->searchable(),
-                TextColumn::make('platform.company.name')
-                    ->label('Company')
-                    ->sortable()
-                    ->searchable(),
                 TextColumn::make('region.code')
                     ->label('Region')
                     ->sortable()

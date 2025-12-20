@@ -2,7 +2,6 @@
 
 namespace App\Filament\Resources\Games\Schemas;
 
-use App\Filament\CustomComponents\PartnerSelect;
 use App\Models\Partner;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
@@ -17,24 +16,17 @@ class GameForm
             ->components([
                 TextInput::make('title'),
                 TextInput::make('slug'),
-//                Select::make('number_of_players')
-//                    ->label('Number Of Players')
-//                    ->options(collect(PlayerNumberEnum::cases())
-//                        ->mapWithKeys(fn($case) => [$case->value => $case->label()])
-//                        ->toArray()
-//                    ),
-                PartnerSelect::make('publishers')
-                    ->label('Publishers')
-                    ->relationship('publishers', 'name')
+                Select::make('publishers')
                     ->options(Partner::query()->pluck('name', 'id'))
-                    ->role('publisher'),
-                PartnerSelect::make('developers')
-                    ->label('Developers')
-                    ->relationship('developers', 'name')
+                    ->multiple()
+                    ->preload()
+                    ->searchable(),
+                Select::make('developers')
                     ->options(Partner::query()->pluck('name', 'id'))
-                    ->role('developer'),
+                    ->multiple()
+                    ->preload()
+                    ->searchable(),
                 Select::make('genres')
-                    ->label('Genres')
                     ->relationship('genres', 'name')
                     ->multiple()
                     ->preload()
